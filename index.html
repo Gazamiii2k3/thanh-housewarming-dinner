@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanh's Housewarming Dinner</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --navy: #091326;
+  --burgundy: #671f35;
+  --gold: #e9bd70;
+  --cream: #fff0d2;
+  --green: #28583e;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--navy);
+  color: var(--cream);
+  overflow-x: hidden;
+  font-family: 'Silkscreen', monospace;
+}
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background: radial-gradient(circle at 80% 15%, #34466b 0%, transparent 23%),
+              linear-gradient(to bottom, #101b38, #172b42 65%, #294052);
+}
+.moon {
+  position: absolute;
+  top: 9%;
+  right: 12%;
+  width: 95px;
+  height: 95px;
+  background: #f8dfac;
+  box-shadow: 0 0 0 8px rgba(248,223,172,.09), 0 0 45px rgba(248,223,172,.35);
+  image-rendering: pixelated;
+}
+.moon::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: #d9bd8e;
+  top: 20px;
+  left: 18px;
+  box-shadow: 30px 30px #d9bd8e, 45px 5px #ead2a7;
+}
+.skyline {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 34vh;
+  z-index: -2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+}
+.building {
+  position: relative;
+  width: 17%;
+  height: 55%;
+  background: #172439;
+  border: 4px solid #273c56;
+}
+.building:nth-child(2) { height: 80%; }
+.building:nth-child(3) { height: 65%; }
+.building:nth-child(4) { height: 95%; }
+.building:nth-child(5) { height: 55%; }
+.building::before {
+  content: "";
+  position: absolute;
+  left: 15%;
+  top: 16%;
+  width: 13px;
+  height: 17px;
+  background: #f7c875;
+  box-shadow: 35px 0 #f7c875, 0 38px #f7c875, 35px 38px #f7c875;
+}
+#snow, #snow-back {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#snow { z-index: 10; }
+#snow-back { z-index: 1; }
+.flake {
+  position: absolute;
+  top: -20px;
+  background: white;
+  box-shadow: 4px 0 white, -4px 0 white, 0 4px white;
+  opacity: .85;
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+  0% { transform: translate(0, -5vh); }
+  100% { transform: translate(70px, 110vh); }
+}
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 18px;
+}
+.card {
+  position: relative;
+  width: min(100%, 660px);
+  padding: 38px 30px;
+  text-align: center;
+  background: linear-gradient(145deg, #30202e, #211a2b 65%, #182335);
+  border: 6px solid var(--gold);
+  outline: 5px solid #6f3441;
+  box-shadow: 0 0 0 12px rgba(7,14,30,.6), 0 0 60px rgba(230,175,91,.2);
+}
+.vinyl {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d69a55 0 9%, #451d32 10% 19%, #10131c 20% 23%, #272631 24% 42%, #11121b 43% 46%, #272631 47% 64%, #10121b 65% 100%);
+  box-shadow: 3px 4px #000;
+  animation: spin 7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.eyebrow {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  line-height: 2;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(18px, 4vw, 29px);
+  color: #ffedc4;
+  line-height: 1.8;
+  text-shadow: 3px 3px #a54b44, 5px 5px #442437;
+  margin: 35px 0 20px;
+}
+.intro-message {
+  background: #173e42;
+  border: 4px solid #e9bd70;
+  box-shadow: 5px 5px #111;
+  padding: 20px 17px;
+  margin: 25px 0;
+  color: #ffe7b5;
+  font-family: 'Silkscreen', monospace;
+  font-size: clamp(13px, 2.5vw, 17px);
+  line-height: 1.9;
+  text-align: center;
+}
+.intro-message .highlight { color: #f6c96f; }
+.decorations {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin: 25px auto;
+  font-size: 42px;
+}
+.music-note {
+  color: #eec77d;
+  animation: bob 2s ease-in-out infinite alternate;
+}
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+.tree { animation: glow 2s infinite alternate; }
+@keyframes glow {
+  from { filter: drop-shadow(0 0 5px #3cbb79); }
+  to { filter: drop-shadow(0 0 18px #e5c36f); }
+}
+.separator { color: var(--gold); font-size: 20px; margin: 20px; }
+.message { color: #f8e9d0; font-size: 15px; line-height: 2; margin: 22px 0; }
+.details {
+  background: #f2dcb3;
+  color: #422a2d;
+  border: 5px solid #c89350;
+  padding: 21px 15px;
+  margin: 25px 0;
+  box-shadow: 6px 6px #10121c;
+  font-size: 15px;
+  line-height: 2;
+}
+.details strong {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #87364a;
+  display: block;
+  margin-bottom: 8px;
+}
+.detail-line { margin-bottom: 20px; }
+.detail-line:last-child { margin-bottom: 0; }
+.piano {
+  display: flex;
+  justify-content: center;
+  height: 35px;
+  margin: 24px auto;
+  max-width: 280px;
+}
+.piano span { flex: 1; background: #fff0d2; border: 2px solid #30202e; }
+.piano span:nth-child(even) { background: #22202b; height: 65%; }
+.button {
+  font-family: 'Press Start 2P', monospace;
+  background: #7b2942;
+  color: #fff0d2;
+  border: 4px solid #e9bd70;
+  box-shadow: 5px 5px #111;
+  padding: 17px 20px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: .2s;
+  line-height: 2;
+}
+.button:hover { background: #a63d50; transform: translateY(-4px); }
+#response {
+  display: none;
+  margin-top: 25px;
+  padding: 15px;
+  color: #ffdc99;
+  font-size: 14px;
+  line-height: 2.2;
+  border: 2px dashed #e9bd70;
+}
+.footer {
+  margin-top: 25px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  line-height: 2;
+  color: #b8d9e4;
+  letter-spacing: 1px;
+}
+@media (max-width: 480px) {
+  .card { padding: 30px 15px; }
+  .vinyl { width: 55px; height: 55px; top: 12px; right: 12px; }
+  h1 { font-size: 16px; }
+  .intro-message { font-size: 12px; padding: 15px 10px; }
+  .message { font-size: 12px; }
+  .details { font-size: 12px; }
+  .decorations { font-size: 34px; gap: 17px; }
+  .footer { font-size: 9px; }
+}
+</style>
+</head>
+<body>
+<div class="sky"><div class="moon"></div></div>
+<div class="skyline">
+  <div class="building"></div><div class="building"></div>
+  <div class="building"></div><div class="building"></div>
+  <div class="building"></div>
+</div>
+<div id="snow-back"></div>
+<div id="snow"></div>
+
+<main class="container">
+  <section class="card">
+    <div class="vinyl"></div>
+    <div class="eyebrow">★ SPECIAL INVITATION ★</div>
+
+    <h1>THANH'S<br>HOUSEWARMING<br>DINNER.</h1>
+
+    <div class="intro-message">
+      <span class="highlight">Come over</span> to hang out,<br>
+      eat, drink, and party!<br>
+      Let's turn the house upside down!
+    </div>
+
+    <div class="decorations">
+      <span class="music-note">♪</span>
+      <span class="tree">🎄</span>
+      <span>❄</span>
+      <span class="music-note">♫</span>
+    </div>
+
+    <div class="separator">✦ ━━━━━━━ ✦</div>
+
+    <div class="message">
+      A new home deserves a proper celebration!<br>
+      Come celebrate this special occasion<br>
+      with good food and great company.
+    </div>
+
+    <div class="details">
+      <div class="detail-line">
+        <strong>DATE</strong>
+        Sunday, December 13, 2026
+      </div>
+      <div class="detail-line">
+        <strong>TIME</strong>
+        7:00 PM (19:00)
+      </div>
+      <div class="detail-line">
+        <strong>LOCATION</strong>
+        Thanh's House
+      </div>
+    </div>
+
+    <div class="piano">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="message">
+      Good food, cold drinks,<br>
+      great music and unforgettable memories.<br>
+      Don't miss the party!
+    </div>
+
+    <button class="button" onclick="respond()">I'LL BE THERE!</button>
+    <div id="response">
+      EXCELLENT!<br>
+      Your seat is waiting!<br>
+      See you at Thanh's house!
+    </div>
+    <div class="footer">❄ LET IT SNOW · LET THE MUSIC PLAY ❄</div>
+  </section>
+</main>
+
+<script>
+function createSnow(id, count, minSpeed, maxSpeed) {
+  const container = document.getElementById(id);
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'flake';
+    const size = Math.random() * 5 + 2;
+    const duration = Math.random() * (maxSpeed - minSpeed) + minSpeed;
+    flake.style.width = size + 'px';
+    flake.style.height = size + 'px';
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.animationDuration = duration + 's';
+    flake.style.animationDelay = -Math.random() * duration + 's';
+    flake.style.opacity = Math.random() * .7 + .3;
+    container.appendChild(flake);
+  }
+}
+
+createSnow('snow-back', 120, 9, 18);
+createSnow('snow', 110, 4, 10);
+
+function respond() {
+  const message = document.getElementById('response');
+  message.style.display = 'block';
+  message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
